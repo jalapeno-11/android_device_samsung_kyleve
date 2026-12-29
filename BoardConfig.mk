@@ -31,9 +31,9 @@ BOARD_KERNEL_TAGS_OFFSET                    := 0x00000100
 
 # Kernel From Source
 ifeq ($(BUILD_TWRP),true)
-    TARGET_KERNEL_CONFIG                    := cyanogenmod_kylevess_defconfig
+    TARGET_KERNEL_CONFIG                    := cyanogenmod_kyleve_defconfig
 else
-    TARGET_KERNEL_CONFIG                    := cyanogenmod_kylevess_defconfig
+    TARGET_KERNEL_CONFIG                    := cyanogenmod_kyleve_defconfig
 endif
 TARGET_KERNEL_SOURCE                        := kernel/samsung/kyleve
 TARGET_KERNEL_CUSTOM_TOOLCHAIN              := arm-eabi-4.7
