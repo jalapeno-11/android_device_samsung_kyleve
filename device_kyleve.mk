@@ -17,6 +17,13 @@ PRODUCT_COPY_FILES += \
     device/samsung/kyleve/rootdir/init.log.rc:root/init.log.rc \
     device/samsung/kyleve/rootdir/init.rc:root/init.rc
 
+# The CM11 kylevess kernel reports hawaii_ss_kylevess via /proc/cpuinfo.
+# Keep the original kyleve files and package aliases for both hardware names.
+PRODUCT_COPY_FILES += \
+    device/samsung/kyleve/rootdir/ueventd.hawaii_ss_kyleve.rc:root/ueventd.hawaii_ss_kylevess.rc \
+    device/samsung/kyleve/rootdir/init.hawaii_ss_kyleve.rc:root/init.hawaii_ss_kylevess.rc \
+    device/samsung/kyleve/rootdir/fstab.hawaii_ss_kyleve:root/fstab.hawaii_ss_kylevess
+
 # Google's Software Decoder.
 PRODUCT_COPY_FILES += \
     frameworks/av/media/libstagefright/data/media_codecs_google_audio.xml:system/etc/media_codecs_google_audio.xml \

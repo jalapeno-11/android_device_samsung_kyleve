@@ -1,5 +1,5 @@
-import init.bcm2166x.usb.rc
-import init.log.rc
+import /init.bcm2166x.usb.rc
+import /init.log.rc
 
 on early-init
     write /sys/fs/selinux/enforce 0
@@ -39,6 +39,8 @@ on init
     symlink /dev/block/mmcblk0p11 /dev/block/param
 
 on post-fs-data
+    # Bring-up marker: readable from /cache in recovery if mounted.
+    write /cache/kyleve_boot_stage.txt post-fs-data
 # We will remap this as /storage/sdcard with the sdcard fuse tool
     mkdir /data/media 0770 media_rw media_rw
     chown media_rw media_rw /data/media
@@ -147,6 +149,8 @@ on post-fs-data
     chmod 0660 /sys/class/input/input2/odr
 
 on boot
+    # Bring-up marker: readable from /cache in recovery if mounted.
+    write /cache/kyleve_boot_stage.txt boot
 
 # Bring CPUs online
     write /sys/devices/system/cpu/cpu1/online 1
@@ -510,6 +514,8 @@ on fs
     mkdir /efs/imei 0775 radio system
 
 on post-fs
+    # Bring-up marker: readable from /cache in recovery if mounted.
+    write /cache/kyleve_boot_stage.txt post-fs
     restorecon_recursive /efs
     chown radio system /efs
     chmod 0771 /efs
@@ -683,3 +689,6 @@ on property:dev.bootcomplete=1
 
 on property:ro.dumpstate.dmesg=1
     write /proc/sys/kernel/dmesg_restrict 0
+
+on property:sys.boot_completed=1
+    write /cache/kyleve_boot_stage.txt boot-completed
