@@ -31,9 +31,9 @@ BOARD_KERNEL_TAGS_OFFSET                    := 0x00000100
 
 # Kernel From Source
 ifeq ($(BUILD_TWRP),true)
-    TARGET_KERNEL_CONFIG                    := cyanogenmod_kyleve_defconfig
+    TARGET_KERNEL_CONFIG                    := kyleve_boot58_defconfig
 else
-    TARGET_KERNEL_CONFIG                    := cyanogenmod_kyleve_defconfig
+    TARGET_KERNEL_CONFIG                    := kyleve_boot58_defconfig
 endif
 TARGET_KERNEL_SOURCE                        := kernel/samsung/kyleve
 TARGET_KERNEL_CUSTOM_TOOLCHAIN              := arm-eabi-4.7
@@ -147,7 +147,7 @@ TARGET_USE_CUSTOM_LUN_FILE_PATH             := /sys/class/android_usb/android0/f
 BOARD_HAS_NO_SELECT_BUTTON                  := true
 BOARD_HAS_LARGE_FILESYSTEM                  := true
 TARGET_USERIMAGES_USE_EXT4                  := true
-TARGET_USERIMAGES_USE_F2FS                  := true
+TARGET_USERIMAGES_USE_F2FS                  := false
 TARGET_RECOVERY_PIXEL_FORMAT                := BGRA_8888
 BOARD_HAS_NO_MISC_PARTITION                 := true
 BOARD_RECOVERY_HANDLES_MOUNT                := true
