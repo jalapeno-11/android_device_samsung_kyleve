@@ -2,7 +2,7 @@ import /init.bcm2166x.usb.rc
 import /init.log.rc
 
 on early-init
-    write /sys/fs/selinux/enforce 0
+
     mkdir /efs 0771 radio system
     chown system system /sys/devices/platform/pwm-backlight.0/backlight/panel/brightness
 
@@ -151,9 +151,6 @@ on post-fs-data
 on boot
     # Bring-up marker: readable from /cache in recovery if mounted.
     write /cache/kyleve_boot_stage.txt boot
-
-# Bring CPUs online
-    write /sys/devices/system/cpu/cpu1/online 1
 
 # RTCC Interval
     write /sys/module/lowmemorykiller/parameters/min_interval 500
@@ -441,7 +438,8 @@ on charger
 
 on fs
     mount_all /fstab.hawaii_ss_kyleve
-    swapon_all fstab.hawaii_ss_kyleve
+    write /cache/kyleve_boot_stage.txt fs-mounted
+    # Keep swap disabled during first native CM12.1 boot test
 
     setprop ro.crypto.fuse_sdcard true
 
