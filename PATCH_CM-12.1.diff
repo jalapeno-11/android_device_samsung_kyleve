@@ -112,15 +112,6 @@ diff -ur a/external/icu/icu4c/source/common/ucnv.c b/external/icu/icu4c/source/c
 diff -ur a/external/sepolicy/domain.te b/external/sepolicy/domain.te
 --- a/external/sepolicy/domain.te	2016-02-09 07:54:55.310025648 +0000
 +++ b/external/sepolicy/domain.te	2016-02-09 07:57:33.890025648 +0000
-@@ -220,7 +216,7 @@
- # init starts in kernel domain and switches to init domain via setcon in
- # the init.rc, so the setenforce occurs while still in kernel. After
- # switching domains, there is never any need to setenforce again by init.
--neverallow domain kernel:security setenforce;
-+# neverallow domain kernel:security setenforce;
- neverallow { domain -kernel } kernel:security setcheckreqprot;
- 
- # No booleans in AOSP policy, so no need to ever set them.
 @@ -299,11 +295,7 @@
  
  # Restrict context mounts to specific types marked with
